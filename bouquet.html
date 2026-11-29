@@ -301,10 +301,6 @@ html { background: #F6F7F4; }
       return s;
     },
     daisy: function () { return rad(14, 100, 92, 10, 5, 22, 0, "ln fl") + circ(100, 92, 11, "ln core"); },
-    orchid: function () {
-      return ell(100, 62, 15, 26, 0, "ln fl") + ell(120, 122, 11, 24, 28, "ln fl") + ell(80, 122, 11, 24, -28, "ln fl") + ell(70, 90, 30, 22, -16, "ln fl") + ell(130, 90, 30, 22, 16, "ln fl") +
-        path("M100 94 C 88 100, 88 120, 100 130 C 112 120, 112 100, 100 94Z", "ln core");
-    },
     peony: function () { return rad(8, 100, 92, 6, 18, 22, 0, "ln fl") + rad(8, 100, 92, 4, 15, 18, 22.5, "ln fl") + rad(6, 100, 92, 2, 11, 13, 0, "ln fl") + circ(100, 92, 8, "ln core") + path("M96 92 a4 4 0 1 1 8 0", "ln"); },
     carnation: function () { return scallop(100, 92, 46, 14, "ln fl") + scallop(100, 92, 34, 12, "ln fl") + scallop(100, 92, 22, 10, "ln fl") + circ(100, 92, 5, "ln core"); },
     lavender: function () {
@@ -313,14 +309,6 @@ html { background: #F6F7F4; }
       return '<g transform="translate(100 92) scale(0.62) translate(-100 -119)">' + s + ell(100, 46, 5, 11, 0, "ln fl") + '</g>';
     },
     chrysanthemum: function () { return rad(24, 100, 92, 6, 3.5, 28, 0, "ln fl") + rad(18, 100, 92, 4, 3.5, 22, 10, "ln fl") + rad(12, 100, 92, 2, 3, 14, 5, "ln fl") + circ(100, 92, 6, "ln core"); },
-    hydrangea: function () {
-      var s = "";
-      for (var k = 34; k >= 1; k--) {
-        var r = 7.2 * Math.sqrt(k), a = k * 137.5 * Math.PI / 180, x = 100 + r * Math.cos(a), y = 92 + r * Math.sin(a);
-        s += circ(x - 4.5, y, 4.5, "ln fl") + circ(x + 4.5, y, 4.5, "ln fl") + circ(x, y - 4.5, 4.5, "ln fl") + circ(x, y + 4.5, 4.5, "ln fl");
-      }
-      return s;
-    },
     gerbera: function () { return rad(14, 100, 92, 12, 7, 26, 0, "ln fl") + rad(14, 100, 92, 12, 6, 20, 12.86, "ln fl") + circ(100, 92, 15, "ln core") + circ(100, 92, 8, "ln"); },
     eucalyptus: function () {
       var s = path("M100 152 C 96 112, 104 70, 100 28", "ln"), ys = [132, 112, 92, 72, 52];
@@ -345,13 +333,11 @@ html { background: #F6F7F4; }
     { k: "tulip", mn: "Тюльпан", en: "Tulip", petal: "#E8696B", core: "#C94F52", g: "f" },
     { k: "sunflower", mn: "Наранцэцэг", en: "Sunflower", petal: "#F5C842", core: "#6B4A2B", g: "f" },
     { k: "lily", mn: "Сараана", en: "Lily", petal: "#FBF3EC", core: "#E39B3E", g: "f" },
-    { k: "daisy", mn: "Ромашк", en: "Daisy", petal: "#FFFFFF", core: "#F2C230", g: "f" },
-    { k: "orchid", mn: "Орхидей", en: "Orchid", petal: "#EFD3F2", core: "#B8559B", g: "f" },
-    { k: "peony", mn: "Пион", en: "Peony", petal: "#F6C9D8", core: "#E58FA8", g: "f" },
-    { k: "carnation", mn: "Гвоздик", en: "Carnation", petal: "#EE9BB3", core: "#D4708F", g: "f" },
+    { k: "daisy", mn: "Ромашка", en: "Daisy", petal: "#FFFFFF", core: "#F2C230", g: "f" },
+    { k: "peony", mn: "Пиони", en: "Peony", petal: "#F6C9D8", core: "#E58FA8", g: "f" },
+    { k: "carnation", mn: "Башир", en: "Carnation", petal: "#EE9BB3", core: "#D4708F", g: "f" },
     { k: "lavender", mn: "Лаванда", en: "Lavender", petal: "#A78BDA", core: "#7D62B8", g: "f" },
     { k: "chrysanthemum", mn: "Хризантем", en: "Chrysanthemum", petal: "#F6D860", core: "#D99A2B", g: "f" },
-    { k: "hydrangea", mn: "Гортензи", en: "Hydrangea", petal: "#A9C0F0", core: "#7C97D6", g: "f" },
     { k: "gerbera", mn: "Гербер", en: "Gerbera", petal: "#F5A04F", core: "#6B3F2A", g: "f" },
     { k: "eucalyptus", mn: "Эвкалипт", en: "Eucalyptus", petal: "#A9C5B0", core: "#7E9F88", g: "g" },
     { k: "fern", mn: "Ногоон навч", en: "Green leaf", petal: "#A9C5B0", core: "#7E9F88", g: "g" },

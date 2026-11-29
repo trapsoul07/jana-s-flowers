@@ -64,6 +64,12 @@ function flowerLines(flowers) {
   }).join("\n");
 }
 
+function faqLines(faq, s) {
+  if (!Array.isArray(faq)) return "";
+  const fill = (x) => String(x || "").replace(/\{(hours|phone|addr)\}/g, (m, k) => (k === "hours" ? s.hours : k === "phone" ? s.phone : s.addrEn || s.addrMn) || "");
+  return faq.filter((q) => q && q.qEn && q.aEn).map((q) => "- Q: " + q.qEn + " A: " + fill(q.aEn)).join("\n");
+}
+
 async function systemPrompt(site, pageLang) {
   const [data, flowers] = await Promise.all([getJson(site + "/data.json"), getJson(site + "/flowers.json")]);
   const s = (data && data.shop) || {};
@@ -83,6 +89,9 @@ async function systemPrompt(site, pageLang) {
     "",
     "FLOWER KNOWLEDGE",
     flowerLines(flowers),
+    "",
+    "SHOP FAQ (answers approved by the shop)",
+    faqLines(data && data.faq, s),
     "",
     "HOW TO ANSWER",
     "- Reply in the language the visitor writes in. Mongolian (Cyrillic) is the default; the visitor's page language is " + (pageLang === "en" ? "English" : "Mongolian") + ".",

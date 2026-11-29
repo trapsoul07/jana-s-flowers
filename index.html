@@ -134,6 +134,14 @@ footer .wrap { padding-block: 32px 120px; border-top: 1px solid var(--line); dis
   .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
   .btn.ghost:hover, .copy:hover { background: var(--accent); color: var(--on-accent); }
 }
+.faq { border-top: 1px solid var(--line); }
+.faq-list { border-top: 1px solid var(--line); max-width: 760px; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { cursor: pointer; list-style: none; position: relative; padding: 18px 44px 18px 0; font-weight: 600; font-size: 17px; line-height: 1.4; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 400; color: var(--accent); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list p { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
 .hdr-r { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; }
 .navlink { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); padding: 10px 2px; border-bottom: 1px solid transparent; }
 .navlink:hover { border-bottom-color: var(--accent); }
@@ -171,7 +179,7 @@ html { background: #F6F7F4; }
       h2a: "Манай бүтээгдэхүүн", suba: "Цэцгийн дэлгүүрээс гадна өдөр тутмын жижиг хэрэгцээт зүйлс бий.",
       all: "Бүгд", order: "Захиалах", made: "Захиалгаар", out: "Дууссан",
       h2b: "Манайд зочлоорой", subb: "Carrefour худалдааны төвийн 1 давхарт байрлана.",
-      tHours: "Цагийн хуваарь", tAddr: "Хаяг", tPhone: "Утас", copy: "Хуулах", copied: "Хуулсан",
+      tHours: "Цагийн хуваарь", tAddr: "Хаяг", tPhone: "Утас", copy: "Хуулах", copied: "Хуулсан", faqH: "Түгээмэл асуултууд", faqS: "Хамгийн их асуудаг зүйлсийн хариулт.",
       foot: "Дамдинсүрэн гудамж, Улаанбаатар",
       navB: "Баглаа зохио", tzH2: "Өөрийн баглааг зохио", tzP2: "Цэцгээ чирж оруулаад, цаас, туузаа сонгон өөрийн баглааг бүтээгээрэй.", tzB2: "Баглаа зохиох", nav: "Цэцгийн утга", tzH: "Цэцэг бүр өөрийн утгатай", tzP: "Ямар цэцэг өгөхөө мэдэхгүй байна уу? Цэцэг бүрийн утга, тохиромжтой үеийг эндээс үзээрэй.", tzB: "Цэцгийн утгыг үзэх"
     },
@@ -182,7 +190,7 @@ html { background: #F6F7F4; }
       h2a: "What we sell", suba: "Beyond flowers, we carry small everyday things you may need.",
       all: "All", order: "Order", made: "Made to order", out: "Sold out",
       h2b: "Visit the shop", subb: "Find us on the 1st floor of Carrefour.",
-      tHours: "Opening hours", tAddr: "Address", tPhone: "Phone", copy: "Copy", copied: "Copied",
+      tHours: "Opening hours", tAddr: "Address", tPhone: "Phone", copy: "Copy", copied: "Copied", faqH: "Frequently asked questions", faqS: "Quick answers to what people ask most.",
       foot: "Damdinsuren St, Ulaanbaatar",
       navB: "Build a bouquet", tzH2: "Build your own bouquet", tzP2: "Drag flowers in, pick the paper and ribbon, and design your own bouquet.", tzB2: "Start building", nav: "Flower meanings", tzH: "Every flower has a meaning", tzP: "Not sure which flower to give? See what each one means and when to give it.", tzB: "Explore flower meanings"
     }
@@ -254,6 +262,18 @@ html { background: #F6F7F4; }
     return h + '</div></section>';
   }
 
+  function faqHTML() {
+    var list = Array.isArray(data.faq) ? data.faq : [], s = data.shop;
+    var fill = function (x) {
+      return String(x || "").replace(/\{(hours|phone|addr)\}/g, function (m, k) { return k === "hours" ? s.hours : k === "phone" ? s.phone : pick(s.addrMn, s.addrEn); });
+    };
+    var items = list.filter(function (q) { return q && pick(q.qMn, q.qEn) && pick(q.aMn, q.aEn); });
+    if (!items.length) return "";
+    return '<section class="faq" id="faq"><div class="wrap"><h2>' + t("faqH") + '</h2><p class="sub">' + t("faqS") + '</p><div class="faq-list">' +
+      items.map(function (q) { return '<details><summary>' + esc(pick(q.qMn, q.qEn)) + '</summary><p>' + esc(fill(pick(q.aMn, q.aEn))) + '</p></details>'; }).join("") +
+      '</div></div></section>';
+  }
+
   function render() {
     var s = data.shop, fb = fbUrl();
     document.documentElement.lang = lang;
@@ -269,6 +289,7 @@ html { background: #F6F7F4; }
       '<path d="M60 99 C58 130 62 160 60 196" pathLength="1"/><path d="M60 150 C40 150 28 138 26 122 C44 122 58 132 60 150Z" pathLength="1"/><path d="M60 128 C80 128 92 116 94 100 C76 100 62 110 60 128Z" pathLength="1"/></svg></div></div></div>';
     h += productsHTML();
     h += '<section class="teaser"><div class="wrap"><div class="tz"><div><h2>' + t("tzH") + '</h2><p class="sub">' + t("tzP") + '</p></div><a class="btn primary" href="flowers.html">' + t("tzB") + '</a></div><div class="tz"><div><h2>' + t("tzH2") + '</h2><p class="sub">' + t("tzP2") + '</p></div><a class="btn primary" href="bouquet.html">' + t("tzB2") + '</a></div></div></section>';
+    h += faqHTML();
     h += '<section class="visit" id="visit"><div class="wrap"><h2>' + t("h2b") + '</h2><p class="sub">' + t("subb") + '</p><dl class="facts">' +
       '<div><dt>' + t("tHours") + '</dt><dd>' + esc(s.hours) + '</dd></div>' +
       '<div><dt>' + t("tAddr") + '</dt><dd>' + esc(pick(s.addrMn, s.addrEn)) + '</dd></div>' +

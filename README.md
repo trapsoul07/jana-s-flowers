@@ -48,7 +48,10 @@ Every flower is one block in `flowers.json`: names, meaning, story, best occasio
 
 To use a real photo instead of the drawing, upload the photo into `images/` and set `"img": "images/rose.jpg"` for that flower. Leave `"img": ""` to keep the drawing.
 
-Links to a single flower work too, for example `https://trapsoul07.github.io/janas-flowers/flowers.html#tulip`. The ids are: rose, tulip, sunflower, lily, daisy, orchid, peony, carnation, lavender, chrysanthemum, hydrangea, gerbera.
+Links to a single flower work too, for example `https://trapsoul07.github.io/janas-flowers/flowers.html#tulip`. The ids are: rose, tulip, sunflower, lily, daisy, peony, carnation, lavender, chrysanthemum, gerbera.
+
+## FAQ
+The questions on the home page come from `"faq"` in `data.json`. Each block has `qMn`/`qEn` (question) and `aMn`/`aEn` (answer). English is optional. In answers, `{phone}`, `{hours}` and `{addr}` are filled in from the `"shop"` part automatically, so they never go out of date. Delete a block to remove a question; add a block (with a comma between blocks) to add one. The chat assistant reads the English version of these answers too.
 
 ## AI chat assistant
 A chat button appears on every page once `"chatUrl"` in `data.json` is filled in. While it is empty (`""`) the button stays hidden, so nothing changes for visitors. The assistant answers questions about flowers, meanings, care and the shop. It reads `data.json` and `flowers.json`, so updating those updates what it knows. It cannot take orders or payments; it sends people to the phone number, Facebook or the bouquet builder.
