@@ -7,5 +7,43 @@
     "fb": "https://www.facebook.com/search/top?q=Jana%20s%20flower"
   },
   "products": [],
+  "faq": [
+    {
+      "qMn": "Дэлгүүр хаана байдаг вэ?",
+      "qEn": "Where is the shop?",
+      "aMn": "Манай дэлгүүр {addr} байрлана.",
+      "aEn": "We are at {addr}."
+    },
+    {
+      "qMn": "Хэдэн цагт нээлттэй вэ?",
+      "qEn": "What are your opening hours?",
+      "aMn": "Манай цагийн хуваарь: {hours}.",
+      "aEn": "Our opening hours are {hours}."
+    },
+    {
+      "qMn": "Хэрхэн захиалах вэ?",
+      "qEn": "How do I order?",
+      "aMn": "{phone} дугаарт залгах, Facebook хуудсаар зурвас бичих, эсвэл «Баглаа зохио» хуудсаар баглаагаа зохиогоод захиалгын текстээ бидэнд илгээнэ үү.",
+      "aEn": "Call {phone}, message us on Facebook, or design your bouquet on the Build a bouquet page and send us the order text."
+    },
+    {
+      "qMn": "Хүргэлт хийдэг үү?",
+      "qEn": "Do you deliver?",
+      "aMn": "Хүргэлтийн нөхцөл, үнийн талаар {phone} дугаарт залгаж эсвэл Facebook хуудсаар асууна уу.",
+      "aEn": "For delivery options and fees, please call {phone} or message us on Facebook."
+    },
+    {
+      "qMn": "Цэцгээ хэрхэн удаан хадгалах вэ?",
+      "qEn": "How do I keep my flowers fresh?",
+      "aMn": "Ишийг налуу огтолж, цэвэр усанд хийгээд 2 хоног тутам усыг сольж, нарны шууд тусгалаас хол байлгана. Цэцэг бүрийн арчилгааг «Цэцгийн утга» хуудаснаас үзнэ үү.",
+      "aEn": "Cut the stems at an angle, keep them in clean water, change the water every two days and keep them out of direct sun. See the Flower meanings page for care tips for each flower."
+    },
+    {
+      "qMn": "Ямар цэцэг өгөхөө мэдэхгүй байна.",
+      "qEn": "I don't know which flower to give.",
+      "aMn": "«Цэцгийн утга» хуудаснаас цэцэг бүрийн утга, тохиромжтой үеийг үзнэ үү. Эсвэл манай AI туслахаас асуугаарай.",
+      "aEn": "The Flower meanings page shows what each flower means and when to give it. You can also ask our AI assistant."
+    }
+  ],
   "chatUrl": ""
 }

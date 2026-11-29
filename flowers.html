@@ -293,14 +293,6 @@ html { background: #F6F7F4; }
       return s;
     },
     daisy: function () { return stem(110) + LEAVES + rad(14, 100, 92, 10, 5, 22, 0, "ln fl") + circ(100, 92, 11, "ln core"); },
-    orchid: function () {
-      return stem(0, "M100 128 C 102 172, 124 196, 120 256") +
-        path("M120 256 C 90 250, 66 232, 62 206 C 92 212, 116 230, 120 256Z", "ln lf") + path("M120 256 C 150 250, 174 232, 178 206 C 148 212, 124 230, 120 256Z", "ln lf") +
-        ell(114, 168, 5, 7, 22, "ln fl") +
-        ell(100, 62, 15, 26, 0, "ln fl") + ell(120, 122, 11, 24, 28, "ln fl") + ell(80, 122, 11, 24, -28, "ln fl") +
-        ell(70, 90, 30, 22, -16, "ln fl") + ell(130, 90, 30, 22, 16, "ln fl") +
-        path("M100 94 C 88 100, 88 120, 100 130 C 112 120, 112 100, 100 94Z", "ln core");
-    },
     peony: function () {
       return stem(138) + LEAVES + rad(8, 100, 92, 6, 18, 22, 0, "ln fl") + rad(8, 100, 92, 4, 15, 18, 22.5, "ln fl") + rad(6, 100, 92, 2, 11, 13, 0, "ln fl") + circ(100, 92, 8, "ln core") + path("M96 92 a4 4 0 1 1 8 0", "ln");
     },
@@ -316,14 +308,6 @@ html { background: #F6F7F4; }
     },
     chrysanthemum: function () {
       return stem(130) + LEAVES + rad(24, 100, 92, 6, 3.5, 28, 0, "ln fl") + rad(18, 100, 92, 4, 3.5, 22, 10, "ln fl") + rad(12, 100, 92, 2, 3, 14, 5, "ln fl") + circ(100, 92, 6, "ln core");
-    },
-    hydrangea: function () {
-      var s = stem(140) + LEAVES;
-      for (var k = 34; k >= 1; k--) {
-        var r = 7.2 * Math.sqrt(k), a = k * 137.5 * Math.PI / 180, x = 100 + r * Math.cos(a), y = 90 + r * Math.sin(a);
-        s += circ(x - 4.5, y, 4.5, "ln fl") + circ(x + 4.5, y, 4.5, "ln fl") + circ(x, y - 4.5, 4.5, "ln fl") + circ(x, y + 4.5, 4.5, "ln fl");
-      }
-      return s;
     },
     gerbera: function () {
       return stem(144) + LEAVES + rad(14, 100, 92, 12, 7, 26, 0, "ln fl") + rad(14, 100, 92, 12, 6, 20, 12.86, "ln fl") + circ(100, 92, 15, "ln core") + circ(100, 92, 8, "ln");
